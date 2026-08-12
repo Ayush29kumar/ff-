@@ -1,0 +1,8 @@
+# Tool caches and OS cruft -- none of this belongs on the deployed site.
+.ruff_cache/
+__pycache__/
+.DS_Store
+
+# Intermediate audio: make-music.py writes this, then it is encoded to
+# .m4a/.mp3 and the .wav is discarded. See README.
+assets/music-loop.wav

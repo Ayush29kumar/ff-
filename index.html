@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Kshama</title>
+<meta name="description" content="A little corner of the internet built for Kshama's birthday.">
+<meta name="theme-color" content="#f7f3fc">
+
+<!-- Open Graph so the shared link looks intentional in WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy Birthday, Kshama">
+<meta property="og:description" content="Open this one with the sound on.">
+<meta property="og:image" content="assets/photos/traditional1.webp">
+
+<!-- Inline favicon: a lilac music note. Data URI so it costs no request
+     and cannot 404 on whichever host this ends up on. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ece2f7'/%3E%3Cpath d='M20.5 7.2v11.9a3.9 3.9 0 1 1-2.2-3.5V10l-6.6 1.7v9.6a3.9 3.9 0 1 1-2.2-3.5V9.9z' fill='%236b4f92'/%3E%3C/svg%3E">
+
+<!-- The hero heading uses Fraunces in both roman ("Happy Birthday,") and
+     italic ("Kshama"), so both Latin subsets are critical to the LCP. -->
+<link rel="preload" href="assets/fonts/fraunces-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/fonts.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/sections.css">
+</head>
+
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Story progress bars. Populated by JS, one per slide. Hidden without JS,
+     where the page falls back to a normal scrolling document. -->
+<div class="bars" id="bars" aria-hidden="true"></div>
+
+<button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
+  <span class="music-btn__bars" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </span>
+  <span class="music-btn__label" id="musicLabel">Play music</span>
+</button>
+
+<!-- Tap zones: left third goes back, the rest goes forward. Only active in
+     story mode; they sit under the music button in z-order. -->
+<button class="tap tap--prev" id="tapPrev" type="button" aria-label="Previous"></button>
+<button class="tap tap--next" id="tapNext" type="button" aria-label="Next"></button>
+
+<p class="hint" id="hint" aria-hidden="true">tap to skip ahead</p>
+
+<main class="story" id="story">
+
+  <!-- 1 ---------------------------------------------------------------- -->
+  <section class="slide slide--hero" data-hold="6000" aria-labelledby="s1">
+    <div class="orb orb--lilac" style="width:46vw;height:46vw;top:-8%;left:-12%"></div>
+    <div class="orb orb--blush" style="width:38vw;height:38vw;top:8%;right:-10%"></div>
+    <div class="orb orb--gold" style="width:30vw;height:30vw;bottom:-6%;left:20%;opacity:.35"></div>
+
+    <div class="slide__inner slide__inner--center">
+      <p class="eyebrow" data-in="1">13 August &middot; A day worth celebrating</p>
+
+      <h1 class="display hero__title" id="s1" data-in="2">
+        Happy Birthday,
+        <em>Kshama</em>
+      </h1>
+
+      <p class="hero__notes" data-in="3" aria-hidden="true">
+        <span>&#9834;</span><span>&#9835;</span><span>&#9834;</span>
+      </p>
+
+      <p class="hero__sub" data-in="4">
+        Last year I built you seven pages. This year, one &mdash; and
+        everything I actually meant to say.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 ---------------------------------------------------------------- -->
+  <section class="slide slide--soul" data-hold="6000" aria-labelledby="s2">
+    <div class="orb orb--sage" style="width:34vw;height:34vw;top:12%;right:-8%;opacity:.4"></div>
+
+    <div class="slide__inner">
+      <p class="eyebrow" data-in="1">Why today matters to us</p>
+      <h2 class="display slide__title" id="s2" data-in="2">
+        Some people you just meet. I'm so
+        <span class="mark">lucky</span> I found you.
+      </h2>
+    </div>
+  </section>
+
+  <!-- 3 ---------------------------------------------------------------- -->
+  <section class="slide slide--soul" data-hold="8000">
+    <div class="slide__inner">
+      <figure class="quote-card quote-card--accent" data-in="1">
+        <p class="quote-card__glyph" aria-hidden="true">&ldquo;</p>
+        <p>
+          You are so precious to us. Not for what you do for anyone
+          &mdash; just for being you. That has always been enough.
+        </p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 ---------------------------------------------------------------- -->
+  <section class="slide slide--soul" data-hold="7000">
+    <div class="slide__inner">
+      <figure class="quote-card" data-in="1">
+        <p class="quote-card__glyph" aria-hidden="true">&ldquo;</p>
+        <p>
+          I'm so glad our paths crossed. We could have easily never met,
+          and I don't take that lightly.
+        </p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5 ---------------------------------------------------------------- -->
+  <section class="slide slide--soul" data-hold="7000">
+    <div class="slide__inner">
+      <figure class="quote-card quote-card--sage" data-in="1">
+        <p class="quote-card__glyph" aria-hidden="true">&ldquo;</p>
+        <p>
+          You bring a calm with you. People feel easier around you. You
+          probably don't notice it, but we all do.
+        </p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6 ---------------------------------------------------------------- -->
+  <section class="slide slide--soul" data-hold="6500">
+    <div class="slide__inner">
+      <figure class="quote-card" data-in="1">
+        <p class="quote-card__glyph" aria-hidden="true">&ldquo;</p>
+        <p>
+          You've made my life better than you know. I'm really glad we
+          met.
+        </p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7 ---------------------------------------------------------------- -->
+  <section class="slide slide--photos" data-hold="7000">
+    <div class="slide__inner slide__inner--center">
+      <div class="polaroids" data-in="1" aria-label="A few photos">
+        <figure class="polaroid polaroid--a">
+          <img src="assets/photos/bookstore1.webp" alt="Kshama in a bookstore" width="860" height="1280" decoding="async">
+        </figure>
+        <figure class="polaroid polaroid--b">
+          <img src="assets/photos/traditional1.webp" alt="Kshama smiling" width="900" height="892" decoding="async">
+        </figure>
+        <figure class="polaroid polaroid--c">
+          <img src="assets/photos/twilight_path.webp" alt="A quiet path at twilight" width="788" height="1280" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 ---------------------------------------------------------------- -->
+  <section class="slide slide--gentle" data-hold="12000" aria-labelledby="s8">
+    <div class="orb orb--blush" style="width:36vw;height:36vw;bottom:-10%;left:-10%;opacity:.4"></div>
+
+    <div class="slide__inner">
+      <p class="eyebrow" data-in="1">One gentle thing</p>
+      <h2 class="display slide__title" id="s8" data-in="2">
+        Please don't be so hard on yourself.
+      </h2>
+
+      <div class="card prose" data-in="3">
+        <p>
+          You are so kind to everyone else. You give people patience
+          without even thinking about it. You just forget to save some of
+          that for yourself.
+        </p>
+        <p>
+          So this year: eat well, sleep enough, and rest before you're
+          completely drained. Please look after your health. I want you
+          happy and around for a very long time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ---------------------------------------------------------------- -->
+  <section class="slide slide--singing" data-hold="12000" aria-labelledby="s9">
+    <div class="slide__inner slide__inner--center">
+      <div class="spotlight" data-in="1">
+        <p class="spotlight__icon" aria-hidden="true">&#127908;</p>
+        <h2 class="display" id="s9">And I've been waiting to hear that voice again.</h2>
+        <p>
+          You sing so well. Really &mdash; the kind of voice that makes
+          people stop and listen. So sing more this year. Record it, even
+          if it's not perfect, and start posting it.
+        </p>
+        <p>
+          The first one doesn't have to be good. Just post it. I'll be your
+          first listener, like always.
+        </p>
+        <p class="spotlight__handle">@ &mdash; saving this space for your handle</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 --------------------------------------------------------------- -->
+  <section class="slide slide--closing" data-hold="12000" aria-labelledby="s10">
+    <div class="orb orb--lilac" style="width:50vw;height:50vw;top:-12%;left:22%;opacity:.4"></div>
+
+    <div class="slide__inner slide__inner--center">
+      <p class="eyebrow" data-in="1">And one promise</p>
+      <h2 class="display slide__title" id="s10" data-in="2">
+        And I'm always just a call away.
+      </h2>
+
+      <div class="prose prose--center" data-in="3">
+        <p>
+          Not just for the big things &mdash; for the small ones too. Bad
+          days, good news, or something too silly to tell anyone else.
+          Anything, any time. You never have to wonder if it's okay to
+          message me. It always is.
+        </p>
+        <p>
+          And if anything ever goes wrong, you won't be handling it alone.
+          I'll be there to help, always.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 --------------------------------------------------------------- -->
+  <section class="slide slide--closing" data-hold="10000" data-last="true">
+    <div class="orb orb--lilac" style="width:44vw;height:44vw;bottom:-14%;right:-8%;opacity:.35"></div>
+
+    <div class="slide__inner slide__inner--center">
+      <div class="polaroids" data-in="1" aria-label="A few more photos">
+        <figure class="polaroid polaroid--a">
+          <img src="assets/photos/traditional2.webp" alt="Kshama" width="900" height="899" decoding="async">
+        </figure>
+        <figure class="polaroid polaroid--b">
+          <img src="assets/photos/bookstore2.webp" alt="Kshama among the books" width="860" height="1280" decoding="async">
+        </figure>
+      </div>
+
+      <p class="closing__wish" data-in="2">
+        Happy birthday, Kshama. I hope this is your happiest year yet.
+      </p>
+
+      <div class="signature" data-in="3">
+        <p class="signature__from">Always</p>
+        <p class="signature__name">Ayush</p>
+      </div>
+
+      <button class="replay" id="replay" type="button" data-in="4">
+        Play it again &#8635;
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/confetti.browser.js"></script>
+<script src="vendor/howler.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

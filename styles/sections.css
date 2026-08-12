@@ -1,0 +1,551 @@
+/* Per-section composition. Mobile-first; wider layouts added at min-width. */
+
+/* ==================== Chrome: progress + music ==================== */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  z-index: 90;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--lilac-300),
+    var(--blush-300),
+    var(--gold-300)
+  );
+}
+
+.music-btn {
+  position: fixed;
+  right: clamp(0.85rem, 3vw, 1.75rem);
+  /* Safe-area inset keeps the toggle clear of the iOS home bar and
+     Safari's bottom toolbar, which would otherwise cover it. */
+  bottom: calc(clamp(0.85rem, 3vw, 1.75rem) + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.6rem 1rem 0.6rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 252, 250, 0.86);
+  border: 1px solid var(--lilac-200);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform var(--duration-fast) var(--ease-soft),
+    box-shadow var(--duration-fast) var(--ease-soft);
+}
+
+.music-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.music-btn:active {
+  transform: translateY(0);
+}
+
+.music-btn__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lilac-700);
+}
+
+/* Equaliser bars: flat when paused, dancing when playing. */
+.music-btn__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 18px;
+  height: 14px;
+}
+
+.music-btn__bars span {
+  flex: 1;
+  height: 20%;
+  border-radius: 1px;
+  background: var(--lilac-500);
+  transition: height var(--duration-normal) var(--ease-soft);
+}
+
+.music-btn.is-playing .music-btn__bars span {
+  animation: eq 1s ease-in-out infinite;
+}
+
+.music-btn.is-playing .music-btn__bars span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.music-btn.is-playing .music-btn__bars span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.music-btn.is-playing .music-btn__bars span:nth-child(4) {
+  animation-delay: 0.54s;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+/* ==================== Ambient orbs ==================== */
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb--lilac {
+  background: radial-gradient(circle, var(--lilac-200), transparent 70%);
+}
+
+.orb--blush {
+  background: radial-gradient(circle, var(--blush-200), transparent 70%);
+}
+
+.orb--sage {
+  background: radial-gradient(circle, var(--sage-200), transparent 70%);
+}
+
+.orb--gold {
+  background: radial-gradient(circle, var(--gold-200), transparent 70%);
+}
+
+/* ==================== 1. Hero ==================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  /* The hero does not carry .section, so it needs its own clip -- the
+     negatively-offset orbs would otherwise widen the document and let
+     the page scroll sideways. */
+  overflow: clip;
+  padding-block: var(--space-8) var(--space-7);
+  background:
+    radial-gradient(120% 80% at 15% 0%, var(--lilac-100) 0%, transparent 55%),
+    radial-gradient(100% 70% at 90% 15%, var(--blush-100) 0%, transparent 50%),
+    linear-gradient(170deg, var(--paper) 0%, var(--paper-warm) 70%, var(--lilac-50) 100%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.hero .eyebrow {
+  justify-content: center;
+}
+
+.hero .eyebrow::after {
+  display: none;
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 60, "WONK" 1;
+}
+
+.hero__title em {
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(
+    100deg,
+    var(--lilac-700) 0%,
+    var(--blush-500) 45%,
+    var(--gold-600) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--lilac-700);
+  padding-bottom: 0.08em;
+}
+
+.hero__sub {
+  max-width: 46ch;
+  font-size: var(--text-lg);
+  line-height: var(--leading-loose);
+  color: var(--ink-700);
+}
+
+/* Small ornamental note glyphs -- she sings, so the hero hums a little. */
+.hero__notes {
+  display: flex;
+  gap: var(--space-4);
+  font-size: 1.1rem;
+  color: var(--lilac-500);
+}
+
+.hero__notes span {
+  animation: float-note 3.6s ease-in-out infinite;
+}
+
+.hero__notes span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.hero__notes span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes float-note {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg);
+    opacity: 1;
+  }
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: clamp(1.25rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.hero__scroll i {
+  display: block;
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(180deg, var(--lilac-300), transparent);
+  animation: drip 2.2s ease-in-out infinite;
+}
+
+@keyframes drip {
+  0% {
+    transform: scaleY(0.2);
+    transform-origin: top;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0;
+  }
+}
+
+/* ==================== 2. Her soul ==================== */
+
+.soul {
+  background:
+    radial-gradient(90% 60% at 100% 0%, var(--sage-100) 0%, transparent 60%),
+    linear-gradient(180deg, var(--lilac-50) 0%, var(--paper) 40%);
+}
+
+.soul__head {
+  max-width: var(--measure-wide);
+  margin-bottom: var(--space-7);
+}
+
+.soul__title {
+  font-size: var(--text-3xl);
+  margin-top: var(--space-4);
+}
+
+.soul__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.quote-card {
+  position: relative;
+  padding: clamp(1.4rem, 1rem + 2.5vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.quote-card__glyph {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--lilac-300);
+  margin-bottom: var(--space-3);
+}
+
+.quote-card p {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 50;
+  color: var(--ink-900);
+  text-wrap: pretty;
+}
+
+.quote-card--accent {
+  background: linear-gradient(
+    150deg,
+    rgba(236, 226, 247, 0.9),
+    rgba(250, 230, 232, 0.75)
+  );
+  border-color: rgba(220, 201, 238, 0.7);
+}
+
+.quote-card--sage {
+  background: linear-gradient(
+    150deg,
+    rgba(234, 240, 231, 0.92),
+    rgba(255, 255, 255, 0.7)
+  );
+  border-color: rgba(207, 220, 201, 0.8);
+}
+
+/* Photo cluster: a loose scatter of prints rather than a gallery grid.
+   Tilt uses the standalone `rotate` property; GSAP reads it and folds it
+   into the matrix it writes for the parallax, so the two compose instead
+   of the scroll animation flattening the prints. */
+.polaroids {
+  margin-top: var(--space-7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: var(--space-5);
+}
+
+.polaroid {
+  position: relative;
+  width: clamp(8rem, 29vw, 14rem);
+  padding: 0.45rem 0.45rem 1.5rem;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lift);
+  transition: rotate var(--duration-normal) var(--ease-soft),
+    scale var(--duration-normal) var(--ease-soft);
+}
+
+.polaroid + .polaroid {
+  margin-left: clamp(-2.4rem, -6vw, -1rem);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--lilac-50);
+}
+
+.polaroid--a {
+  rotate: -6deg;
+}
+
+.polaroid--b {
+  rotate: 2deg;
+  z-index: 2;
+}
+
+.polaroid--c {
+  rotate: 7deg;
+}
+
+.polaroid:hover {
+  rotate: 0deg;
+  scale: 1.05;
+  z-index: 3;
+}
+
+/* ==================== 3. The singing nudge ==================== */
+
+.career {
+  background:
+    radial-gradient(85% 55% at 90% 5%, var(--gold-200) 0%, transparent 55%),
+    radial-gradient(70% 50% at 5% 95%, var(--sage-100) 0%, transparent 60%),
+    linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
+}
+
+/* The singing / Instagram wish gets its own moment. */
+.spotlight {
+  padding: clamp(1.5rem, 1rem + 3.5vw, 3rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    145deg,
+    rgba(240, 224, 184, 0.55),
+    rgba(236, 226, 247, 0.55) 60%,
+    rgba(234, 240, 231, 0.6)
+  );
+  border: 1px solid rgba(226, 201, 140, 0.5);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.spotlight__icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-4);
+}
+
+.spotlight h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  color: var(--ink-900);
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+.spotlight p {
+  margin-top: var(--space-4);
+  color: var(--ink-700);
+  line-height: var(--leading-loose);
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+.spotlight__handle {
+  display: inline-block;
+  margin-top: var(--space-5);
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px dashed var(--lilac-300);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lilac-700);
+}
+
+/* ==================== 3. Be kind to yourself ==================== */
+
+.gentle {
+  background:
+    radial-gradient(90% 60% at 0% 0%, var(--sage-100) 0%, transparent 55%),
+    linear-gradient(180deg, var(--paper) 0%, var(--blush-50) 100%);
+}
+
+.gentle__inner {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.gentle__title {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-4);
+  max-width: 30ch;
+}
+
+.gentle .card {
+  margin-top: var(--space-6);
+}
+
+/* ==================== 5. Always a call away ==================== */
+
+.closing {
+  text-align: center;
+  background:
+    radial-gradient(100% 70% at 50% 0%, var(--lilac-100) 0%, transparent 60%),
+    linear-gradient(180deg, var(--paper) 0%, var(--blush-50) 55%, var(--lilac-50) 100%);
+}
+
+.closing__inner {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.closing__title {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-4);
+  margin-inline: auto;
+  max-width: 26ch;
+}
+
+.closing .eyebrow {
+  justify-content: center;
+}
+
+.closing .eyebrow::after {
+  display: none;
+}
+
+.closing__body {
+  margin-top: var(--space-6);
+  margin-inline: auto;
+  font-size: var(--text-lg);
+}
+
+.signature {
+  margin-top: var(--space-7);
+}
+
+.signature__from {
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.signature__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--lilac-700);
+  margin-top: var(--space-2);
+}
+
+/* ==================== Wider viewports ==================== */
+
+@media (min-width: 46rem) {
+  .soul__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .soul__grid > .quote-card--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .soul__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .soul__grid > .quote-card--wide {
+    grid-column: span 2;
+  }
+}
