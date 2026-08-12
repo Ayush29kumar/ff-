@@ -150,37 +150,15 @@ button {
     rgba(245, 207, 212, 0.6)
   );
   border-radius: var(--radius-pill);
-  transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--duration-slow) var(--ease-out-expo);
 }
 
-.is-revealed .mark::after,
-.mark.is-drawn::after {
-  transform: scaleX(1);
-}
-
-/* ---------- Layout primitives ---------- */
-
-.shell {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.section {
-  position: relative;
-  padding-block: var(--space-section);
-  overflow: clip;
-}
-
-.stack > * + * {
-  margin-top: var(--space-5);
-}
-
-.stack-lg > * + * {
-  margin-top: var(--space-7);
+/* Default is drawn. Only story mode collapses it, so it can be animated in
+   per slide (see sections.css). Getting this the other way round left the
+   highlight invisible whenever JS never ran. */
+.story-on .mark::after {
+  transform: scaleX(0);
 }
 
 /* ---------- Surfaces ---------- */
@@ -219,43 +197,16 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Reveal states ----------
-   Hidden only when JS is confirmed running, so the page still reads
-   fully if a script fails or is blocked. */
-
-.js [data-reveal] {
-  opacity: 0;
-  will-change: opacity, transform;
-}
-
-.js [data-reveal="up"] {
-  transform: translate3d(0, 28px, 0);
-}
-
-.js [data-reveal="left"] {
-  transform: translate3d(-24px, 0, 0);
-}
-
-.js [data-reveal="right"] {
-  transform: translate3d(24px, 0, 0);
-}
-
-.js [data-reveal="scale"] {
-  transform: scale(0.96);
-}
-
-[data-reveal].is-revealed {
-  will-change: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
+  /* Reduced motion never enters story mode, so [data-in] elements keep
+     their default visible state. Belt and braces in case that changes. */
+  [data-in] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .mark::after {

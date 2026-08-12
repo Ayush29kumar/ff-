@@ -41,12 +41,21 @@
   <span class="music-btn__label" id="musicLabel">Play music</span>
 </button>
 
-<!-- Tap zones: left third goes back, the rest goes forward. Only active in
-     story mode; they sit under the music button in z-order. -->
-<button class="tap tap--prev" id="tapPrev" type="button" aria-label="Previous"></button>
-<button class="tap tap--next" id="tapNext" type="button" aria-label="Next"></button>
+<!-- Story controls. Tapping the page advances it (handled in JS by tap
+     position, so a long slide can still be scrolled); these are the visible,
+     keyboard-reachable equivalents. The pause matters: auto-advancing text
+     with no way to stop it is both a WCAG 2.2.2 failure and annoying. -->
+<div class="nav" id="nav">
+  <button class="nav__btn nav__btn--prev" id="navPrev" type="button" aria-label="Previous">&#8249;</button>
+  <button class="nav__btn nav__btn--next" id="navNext" type="button" aria-label="Next">&#8250;</button>
+</div>
 
-<p class="hint" id="hint" aria-hidden="true">tap to skip ahead</p>
+<button class="pause-btn" id="pauseBtn" type="button" aria-pressed="false">
+  <span class="pause-btn__icon" aria-hidden="true"></span>
+  <span class="pause-btn__label" id="pauseLabel">Pause</span>
+</button>
+
+<p class="hint" id="hint" aria-hidden="true">tap to skip &middot; hold to pause</p>
 
 <main class="story" id="story">
 
@@ -158,12 +167,58 @@
   </section>
 
   <!-- 8 ---------------------------------------------------------------- -->
-  <section class="slide slide--gentle" data-hold="12000" aria-labelledby="s8">
+  <section class="slide slide--photos" data-hold="9000" aria-labelledby="s7a">
+    <div class="orb orb--lilac" style="width:38vw;height:38vw;top:-6%;left:-8%;opacity:.35"></div>
+
+    <div class="slide__inner slide__inner--center">
+      <h2 class="display slide__caption" id="s7a" data-in="1">
+        And never lose this &mdash; the way you look at things.
+      </h2>
+
+      <div class="polaroids polaroids--wide" data-in="2" aria-label="At the aquarium">
+        <figure class="polaroid polaroid--wide polaroid--a">
+          <img src="assets/photos/jellyfish2.webp" alt="Kshama pointing at the jellyfish tank" width="720" height="540" decoding="async">
+        </figure>
+        <figure class="polaroid polaroid--wide polaroid--b">
+          <img src="assets/photos/jellyfish3.webp" alt="Kshama photographing the jellyfish" width="720" height="540" decoding="async">
+        </figure>
+        <figure class="polaroid polaroid--wide polaroid--c">
+          <img src="assets/photos/jellyfish1.webp" alt="Kshama smiling at the tank" width="720" height="540" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ---------------------------------------------------------------- -->
+  <section class="slide slide--congrats" data-hold="10000" aria-labelledby="s8">
+    <div class="orb orb--gold" style="width:40vw;height:40vw;top:-8%;right:-10%;opacity:.45"></div>
+
+    <div class="slide__inner slide__inner--center">
+      <p class="eyebrow" data-in="1">And one more celebration</p>
+      <h2 class="display slide__title" id="s8" data-in="2">
+        Huge congratulations on <span class="mark">Zscaler</span>.
+      </h2>
+
+      <div class="prose prose--center" data-in="3">
+        <p>
+          You worked so hard for this. All those months of preparing, and
+          you did it. This wasn't luck &mdash; you earned every bit of it.
+        </p>
+        <p>
+          I'm so proud of you. And I have a feeling this is only the
+          beginning.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ---------------------------------------------------------------- -->
+  <section class="slide slide--gentle" data-hold="12000" aria-labelledby="s9a">
     <div class="orb orb--blush" style="width:36vw;height:36vw;bottom:-10%;left:-10%;opacity:.4"></div>
 
     <div class="slide__inner">
       <p class="eyebrow" data-in="1">One gentle thing</p>
-      <h2 class="display slide__title" id="s8" data-in="2">
+      <h2 class="display slide__title" id="s9a" data-in="2">
         Please don't be so hard on yourself.
       </h2>
 
@@ -245,12 +300,7 @@
         Happy birthday, Kshama. I hope this is your happiest year yet.
       </p>
 
-      <div class="signature" data-in="3">
-        <p class="signature__from">Always</p>
-        <p class="signature__name">Ayush</p>
-      </div>
-
-      <button class="replay" id="replay" type="button" data-in="4">
+      <button class="replay" id="replay" type="button" data-in="3">
         Play it again &#8635;
       </button>
     </div>
